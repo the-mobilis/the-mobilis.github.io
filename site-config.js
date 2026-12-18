@@ -10,9 +10,9 @@ window.MOBILIS_CONFIG = {
   contactEmail: "alperen.sahin.ml@gmail.com",
 
   // Submission & Public Links (fill in before publishing)
-  reviewBuildUrl: "", // e.g., "https://drive.google.com/..." or itch.io private review link
+  reviewBuildUrl: "https://drive.google.com/file/d/1SnNTODRd3lhBN3dTSa6JF3UlCk1m0LyI/view?usp=sharing",
   reviewBuildVersion: "Fellowship Review Build · Windows 64-bit (Steam)",
-  trailerUrl: "",     // e.g., "https://www.youtube.com/watch?v=..."
+  trailerUrl: "https://youtu.be/d3MLFric7mA",
   steamUrl: "",       // e.g., "https://store.steampowered.com/app/..."
   discordUrl: "",     // e.g., "https://discord.gg/..."
 
