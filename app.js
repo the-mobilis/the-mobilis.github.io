@@ -26,21 +26,13 @@
     const key = el.getAttribute("data-config-link");
     const url = (cfg[key] || "").trim();
     if (url) {
+      el.hidden = false;
       el.setAttribute("href", url);
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener noreferrer");
       el.removeAttribute("data-pending");
     } else {
-      el.setAttribute("data-pending", "true");
-      el.setAttribute("title", "Set this URL in site-config.js before publishing");
-      el.addEventListener("click", (ev) => {
-        ev.preventDefault();
-        const original = el.textContent;
-        el.textContent = "Set URL in site-config.js";
-        setTimeout(() => {
-          el.textContent = original;
-        }, 1600);
-      });
+      el.hidden = true;
     }
   });
 
@@ -52,15 +44,22 @@
 
   const grantGrid = document.getElementById("grantGrid");
   if (grantGrid && Array.isArray(cfg.grantPlan)) {
+    const usd = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", maximumFractionDigits: 0
+    });
+    const total = cfg.grantPlan.reduce((sum, item) => sum + item.amount, 0);
+    document.querySelectorAll("[data-grant-total]").forEach((el) => {
+      el.textContent = usd.format(total);
+    });
     grantGrid.innerHTML = cfg.grantPlan
       .map(
         (item) => `
         <article class="grant-card">
           <div class="grant-top">
-            <h3 style="font-size:1.08rem;color:var(--cream);">${item.title}</h3>
-            <span class="grant-pct">${item.pct}</span>
+            <h3>${item.title}</h3>
+            <span class="grant-amount">${usd.format(item.amount)} <small>${item.amount * 100 / total}%</small></span>
           </div>
-          <p style="margin:0;color:var(--muted);font-size:0.92rem;">${item.detail}</p>
+          <p>${item.detail}</p>
         </article>`
       )
       .join("");
@@ -137,10 +136,10 @@
       stagePill.textContent = `${coat.name} · ${form.label}`;
     }
     if (coatNameLabel) {
-      coatNameLabel.textContent = coat.id === 0 ? `${coat.name} (Host Default)` : coat.name;
+      coatNameLabel.textContent = coat.name;
     }
     if (formRoleDesc) {
-      formRoleDesc.innerHTML = `<strong style="color:var(--cta);">${form.role}:</strong> ${form.desc}`;
+      formRoleDesc.innerHTML = `<strong style="color:var(--cta);">${form.role}</strong> · ${form.desc}`;
     }
 
     if (sprite) {
@@ -227,19 +226,37 @@
   // ------------------------------------------------------------------------
   const dossierTabs = document.querySelectorAll(".dossier-tab");
   const dossierPanels = document.querySelectorAll(".dossier-panel");
+  function showDossierPanel(tab) {
+    dossierTabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    dossierPanels.forEach((p) => {
+      p.classList.toggle("active", p.id === tab.getAttribute("aria-controls"));
+    });
+  }
+
+  // Keep links to individual sections useful when reviewers share them.
   dossierTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      const target = tab.dataset.dossier;
-      dossierTabs.forEach((t) => {
-        const on = t === tab;
-        t.classList.toggle("active", on);
-        t.setAttribute("aria-selected", String(on));
-      });
-      dossierPanels.forEach((p) => {
-        p.classList.toggle("active", p.id === `panel-${target}`);
-      });
+      showDossierPanel(tab);
+      history.replaceState(null, "", "#" + tab.id);
     });
   });
+  function openLinkedPanel() {
+    const tab = Array.from(dossierTabs).find((t) => "#" + t.id === location.hash);
+    if (tab) showDossierPanel(tab);
+  }
+  openLinkedPanel();
+  const linkedTab = document.querySelector(".dossier-tab:target");
+  if (linkedTab) {
+    // Wrapping changes after the display fonts load, especially on phones.
+    document.fonts.ready.then(() => {
+      if (linkedTab.matches(":target")) linkedTab.scrollIntoView({ behavior: "instant" });
+    });
+  }
+  window.addEventListener("hashchange", openLinkedPanel);
 
   // ------------------------------------------------------------------------
   // 5. Gallery Filters & Lightbox
@@ -381,7 +398,7 @@
   const reveals = document.querySelectorAll(".reveal");
   function revealForHash() {
     if (!window.location.hash) return;
-    const target = document.querySelector(window.location.hash);
+    const target = document.getElementById(window.location.hash.slice(1));
     if (!target) return;
     const cutoff = target.getBoundingClientRect().top + window.scrollY + target.offsetHeight;
     reveals.forEach((el) => {

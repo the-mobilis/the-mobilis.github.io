@@ -1,42 +1,42 @@
 /**
  * MOBILIS — Site Configuration
- * Edit the links and Fellowship allocation values below before submitting or deploying.
- * Leave any URL empty ("") to keep its button disabled with a clean "Link Coming Soon" badge.
+ * Keep these links and USD amounts in sync with the submitted Fellowship application.
+ * Leave optional links empty to hide them until they are public.
  */
 window.MOBILIS_CONFIG = {
   gameTitle: "MOBILIS",
-  tagline: "Become the Tools. Build the Furniture. Blame Your Friends.",
-  studioName: "MOBILIS Team (Alperen & Abdullah)",
+  tagline: "Become the Tool",
+  studioName: "Alperen & Abdullah",
   contactEmail: "alperen.sahin.ml@gmail.com",
 
-  // Submission & Public Links (fill in before publishing)
+  // Review build and public links
   reviewBuildUrl: "https://drive.google.com/file/d/1SnNTODRd3lhBN3dTSa6JF3UlCk1m0LyI/view?usp=sharing",
   reviewBuildVersion: "Fellowship Review Build · Windows 64-bit (Steam)",
   trailerUrl: "https://youtu.be/d3MLFric7mA",
   steamUrl: "",       // e.g., "https://store.steampowered.com/app/..."
   discordUrl: "",     // e.g., "https://discord.gg/..."
 
-  // Unity Fellowship $50,000 Grant Allocation Plan (editable)
+  // Requested USD amounts. The site calculates each share and the total.
   grantPlan: [
     {
-      title: "Multiplayer Stability & 8-Player QA",
-      pct: "35%",
-      detail: "Dedicated playtest infrastructure, PurrNet latency/desync stress testing across 3–8 player Steam lobbies, and memory/frame-budget hardening for fur shells."
+      title: "Marketing and Launch Campaign",
+      amount: 25000,
+      detail: "The easiest way to explain MOBILIS is to let people watch a group of friends play it. We would work with co-op creators and streamers, produce a professionally edited gameplay trailer, localize our Steam artwork and run ads around Steam Next Fest and launch."
     },
     {
-      title: "Biome Content & Furniture Authoring",
-      pct: "30%",
-      detail: "Completing the 10-round Factory Public Demo (Q1 2027) and accelerating Space, Medieval, Underwater, and Finale biome production toward our Q4 2027 1.0 Gold Master."
+      title: "Expanding Our Team",
+      amount: 15000,
+      detail: "We would bring one or two people onto our team in Türkiye, preferably a 3D artist and a sound designer. That would give us more time to build new jobs and improve multiplayer, and help us decide what it should sound like when one fluffy creature hammers another into a bookcase."
     },
     {
-      title: "Audio Polish, Localization & Accessibility",
-      pct: "20%",
-      detail: "Mastering the 250+ cue foley library, adding keybindings, colorblind/caption support, and multi-language instruction manuals."
+      title: "Working with Freelance Specialists",
+      amount: 5000,
+      detail: "We would work with localization, UI and accessibility specialists on the manuals, tutorial and menus. We also want players to be able to point out the exact hole they mean to a friend without using a microphone."
     },
     {
-      title: "Steam Launch & Community Marketing",
-      pct: "15%",
-      detail: "Capsule art, localized Steam store page, public demo playtests, creator keys, and launch campaign leading into Early Access and Q4 2027 1.0 release."
+      title: "Third-Party Assets and Development Tools",
+      amount: 5000,
+      detail: "We would license 3D props, modular environments, shaders and multiplayer development and testing tools. Buying some of the background objects in the factory would leave us more time for character physics, assembly and level design."
     }
   ],
 
@@ -57,19 +57,19 @@ window.MOBILIS_CONFIG = {
       id: "Mobi",
       label: "Mobi Form",
       role: "Carrier & Holder",
-      desc: "Run, dash, dive, carry furniture parts, read the single shared manual, and hold joints steady while teammates strike."
+      desc: "Read the manual, carry a board with a friend or hold two pieces steady while your teammates fasten them."
     },
     {
       id: "Hammer",
       label: "Hammer Form",
-      role: "Heavy Striker",
-      desc: "Hover with stamina-powered flight, lock onto fasteners, and nail the QTE timing window — hits send shockwaves and knock nails askew."
+      role: "Hammer",
+      desc: "Fly to the joint and aim for the head of the nail. The speed, angle and point of contact all matter. You can also pull out a misplaced nail."
     },
     {
       id: "Nail",
       label: "Nail Form",
-      role: "Alignment & Anchor",
-      desc: "Lock into joint sockets, balance against hammer blows with WASD or mouse drag, and plant wall-anchor Spirit Nails to climb."
+      role: "Nail",
+      desc: "Fly to the hole and use A and D to straighten up between hits. It helps to ask your friend to wait before swinging again."
     }
   ]
 };
