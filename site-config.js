@@ -7,7 +7,7 @@ window.MOBILIS_CONFIG = {
   gameTitle: "MOBILIS",
   tagline: "Become the Tools. Build the Furniture. Blame Your Friends.",
   studioName: "MOBILIS Team (Alperen & Abdullah)",
-  contactEmail: "team@mobilisgame.com",
+  contactEmail: "alperen.sahin.ml@gmail.com",
 
   // Submission & Public Links (fill in before publishing)
   reviewBuildUrl: "", // e.g., "https://drive.google.com/..." or itch.io private review link
