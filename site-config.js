@@ -26,7 +26,7 @@ window.MOBILIS_CONFIG = {
     {
       title: "Biome Content & Furniture Authoring",
       pct: "30%",
-      detail: "Completing the 10-round Factory Demo for Steam Next Fest Feb 2027, plus Space (Magnet, Power Link) & Medieval (Saw Cut) vertical slices."
+      detail: "Completing the 10-round Factory Public Demo (Q1 2027) and accelerating Space, Medieval, Underwater, and Finale biome production toward our Q4 2027 1.0 Gold Master."
     },
     {
       title: "Audio Polish, Localization & Accessibility",
@@ -34,9 +34,9 @@ window.MOBILIS_CONFIG = {
       detail: "Mastering the 250+ cue foley library, adding keybindings, colorblind/caption support, and multi-language instruction manuals."
     },
     {
-      title: "Steam Launch & Next Fest Marketing",
+      title: "Steam Launch & Community Marketing",
       pct: "15%",
-      detail: "Capsule art, localized store page assets, creator demo keys, and community playtests leading into Steam Next Fest February 2027."
+      detail: "Capsule art, localized Steam store page, public demo playtests, creator keys, and launch campaign leading into Early Access and Q4 2027 1.0 release."
     }
   ],
 

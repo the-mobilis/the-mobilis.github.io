@@ -67,12 +67,13 @@
   }
 
   // ------------------------------------------------------------------------
-  // 3. Interactive Mobi Wardrobe & Tool-Form Studio
+  // 3. Interactive Mobi Wardrobe & Tool-Form Studio (Preloaded + Instant Swap)
   // ------------------------------------------------------------------------
   const coats = cfg.coats || [];
   const forms = cfg.forms || [];
   let activeCoat = 0;
   let activeForm = "Mobi";
+  let swapSeq = 0;
 
   const stage = document.getElementById("wardrobeStage");
   const sprite = document.getElementById("wardrobeSprite");
@@ -81,10 +82,28 @@
   const formRoleDesc = document.getElementById("formRoleDesc");
   const swatchesWrap = document.getElementById("coatSwatches");
 
+  const spriteCache = new Map();
+  function preloadWardrobeSprites() {
+    forms.forEach((form) => {
+      coats.forEach((coat) => {
+        const url = `assets/forms/${form.id}_Coat${coat.id}.png`;
+        if (spriteCache.has(url)) return;
+        const img = new Image();
+        img.src = url;
+        if (typeof img.decode === "function") {
+          img.decode().catch(() => {});
+        }
+        spriteCache.set(url, img);
+      });
+    });
+  }
+  preloadWardrobeSprites();
+
   function updateWardrobe(animate) {
     const coat = coats[activeCoat] || { id: 0, name: "Lavender", headband: "#9363CD", glow: "rgba(147,99,205,0.38)" };
     const form = forms.find((f) => f.id === activeForm) || { id: "Mobi", label: "Mobi Form", role: "Carrier", desc: "" };
     const nextSrc = `assets/forms/${form.id}_Coat${coat.id}.png`;
+    const seq = ++swapSeq;
 
     if (stage) {
       stage.style.setProperty("--stage-glow", coat.glow);
@@ -100,16 +119,27 @@
     }
 
     if (sprite) {
-      if (animate) {
-        sprite.classList.add("is-switching");
-        setTimeout(() => {
-          sprite.src = nextSrc;
-          sprite.alt = `${coat.name} ${form.label}`;
-          sprite.classList.remove("is-switching");
-        }, 120);
-      } else {
+      const applySprite = () => {
+        if (seq !== swapSeq) return;
         sprite.src = nextSrc;
         sprite.alt = `${coat.name} ${form.label}`;
+        if (animate) {
+          sprite.classList.remove("is-popping");
+          void sprite.offsetWidth;
+          sprite.classList.add("is-popping");
+        }
+      };
+
+      const cached = spriteCache.get(nextSrc);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        applySprite();
+      } else {
+        const loader = cached || new Image();
+        loader.src = nextSrc;
+        spriteCache.set(nextSrc, loader);
+        loader.addEventListener("load", applySprite, { once: true });
+        // Still set immediately so browser shows it as soon as decoded
+        applySprite();
       }
     }
 
