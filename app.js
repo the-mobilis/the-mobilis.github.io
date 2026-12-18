@@ -84,8 +84,9 @@
 
   const spriteCache = new Map();
   function preloadWardrobeSprites() {
-    forms.forEach((form) => {
-      coats.forEach((coat) => {
+    // Coat-outer order ensures Coat 0's Mobi, Hammer, and Nail load first
+    coats.forEach((coat) => {
+      forms.forEach((form) => {
         const url = `assets/forms/${form.id}_Coat${coat.id}.png`;
         if (spriteCache.has(url)) return;
         const img = new Image();
@@ -119,8 +120,9 @@
     }
 
     if (sprite) {
-      const applySprite = () => {
+      const revealSprite = () => {
         if (seq !== swapSeq) return;
+        if (stage) stage.classList.remove("is-loading");
         sprite.src = nextSrc;
         sprite.alt = `${coat.name} ${form.label}`;
         if (animate) {
@@ -132,14 +134,29 @@
 
       const cached = spriteCache.get(nextSrc);
       if (cached && cached.complete && cached.naturalWidth > 0) {
-        applySprite();
+        revealSprite();
       } else {
+        if (stage) stage.classList.add("is-loading");
         const loader = cached || new Image();
-        loader.src = nextSrc;
+        if (!loader.src) loader.src = nextSrc;
         spriteCache.set(nextSrc, loader);
-        loader.addEventListener("load", applySprite, { once: true });
-        // Still set immediately so browser shows it as soon as decoded
-        applySprite();
+
+        const waitDecode = () => {
+          if (typeof loader.decode === "function") {
+            loader.decode().then(revealSprite, revealSprite);
+          } else {
+            revealSprite();
+          }
+        };
+
+        if (loader.complete && loader.naturalWidth > 0) {
+          waitDecode();
+        } else {
+          loader.addEventListener("load", waitDecode, { once: true });
+          loader.addEventListener("error", () => {
+            if (seq === swapSeq && stage) stage.classList.remove("is-loading");
+          }, { once: true });
+        }
       }
     }
 
