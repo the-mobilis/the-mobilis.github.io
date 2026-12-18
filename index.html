@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOBILIS — Unity Fellowship Submission &amp; Co-Op Physics Comedy Showcase</title>
+  <meta name="description" content="MOBILIS is a 3–8 player online co-op physics comedy built in Unity 6 URP. Become the tools, carry furniture parts, and assemble chaotic scenes before the timer runs out." />
+  <link rel="icon" type="image/png" href="assets/forms/Mobi_Coat0.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Glass Nav -->
+  <header class="navbar" role="banner">
+    <a class="brand" href="#top" aria-label="MOBILIS Home">
+      <img class="brand-badge" src="assets/forms/Mobi_Coat0.png" alt="MOBILIS Mascot" />
+      <span>MOBILIS</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav id="navLinks" class="nav-links" aria-label="Primary">
+      <a href="#loop">How It Plays</a>
+      <a href="#studio">Mobis &amp; Forms</a>
+      <a href="#hub">Hub HQ</a>
+      <a href="#biomes">Biomes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#fellowship" class="nav-cta">Fellowship Dossier</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-media">
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          poster="assets/media/hero-aftershift-poster.jpg"
+          data-gif-fallback="assets/media/hero-aftershift-poster.jpg"
+        >
+          <source src="assets/media/hero-aftershift.webm" type="video/webm" />
+        </video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Unity 6 · 3–8 Player Co-Op Physics Comedy · Unity Fellowship
+          </div>
+          <h1>Become the Tools. Build the Furniture. <span class="accent">Blame Your Friends.</span></h1>
+          <p class="hero-lead">
+            Fluffy Mobi technicians work behind the scenes of broken video game worlds—morphing into hammers, nails, and fasteners to rebuild wrecked furniture before the timer hits zero.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#fellowship">Open Fellowship Dossier</a>
+            <a class="btn btn-secondary" href="#gallery">Watch Unity Captures</a>
+            <a class="btn btn-secondary" data-config-link="reviewBuildUrl" href="#fellowship-build">Download Review Build</a>
+          </div>
+          <div class="spec-strip" aria-label="Key technical specifications">
+            <span class="spec-chip"><strong>3–8</strong> Co-Op Players</span>
+            <span class="spec-chip"><strong>Unity 6</strong> URP 17</span>
+            <span class="spec-chip"><strong>PurrNet</strong> + Steam Lobbies</span>
+            <span class="spec-chip"><strong>Discord</strong> Proximity Voice</span>
+            <span class="spec-chip"><strong>Target:</strong> Steam Next Fest Feb 2027</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Loop & Social Chaos -->
+    <section id="loop" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Core Loop &amp; Design Pillar</span>
+            <h2 class="section-title">Simple Actions. Disastrous Coordination.</h2>
+          </div>
+          <p class="section-sub">
+            Only one Instruction Manual spawns per round. Misread instructions, swapped boards, and live physics turn a simple table into everyone’s problem.
+          </p>
+        </div>
+
+        <div class="loop-grid reveal">
+          <article class="loop-step">
+            <span class="step-num">01</span>
+            <h3>One Shared Manual</h3>
+            <p>A single physical manual drops on arrival. Whoever holds it sees the diagram—and becomes the crew’s shouted navigator.</p>
+          </article>
+          <article class="loop-step">
+            <span class="step-num">02</span>
+            <h3>Morph Into the Tools</h3>
+            <p>Switch forms via the radial selector. One Mobi holds the boards together while teammates become the Nail and Hammer.</p>
+          </article>
+          <article class="loop-step">
+            <span class="step-num">03</span>
+            <h3>Coupled QTE Assembly</h3>
+            <p>Every Hammer hit bends the Nail off-axis. The Nail player steers back to true while the Holder keeps parts clear of impacts.</p>
+          </article>
+          <article class="loop-step">
+            <span class="step-num">04</span>
+            <h3>Ship at 70%—Or Fix It</h3>
+            <p>Wrong joints still hold physically. Pass at ≥70% Build Value, or yank misplaced nails with Pull Fastener to salvage your score.</p>
+          </article>
+        </div>
+
+        <div class="showcase-pair reveal">
+          <figure class="media-frame" style="margin:0;">
+            <img src="assets/media/shot-qte-assembly.jpg" alt="Hammer and Nail Mobis locked onto a wooden table joint in Unity Editor" loading="lazy" />
+            <figcaption class="media-caption">
+              <strong>Live Joint Close-Up:</strong> Hammer and Nail forms coupled on a corner socket — rendered directly in Unity 6 (`Test_Minigames`).
+            </figcaption>
+          </figure>
+          <div class="quote-stack">
+            <div class="quote-card">
+              <blockquote>“Which long board?! There are three long boards!”</blockquote>
+              <span>— Playtest Voice Comms · Similar-part decoys</span>
+            </div>
+            <div class="quote-card">
+              <blockquote>“Stop moving it, you’re bending me sideways!”</blockquote>
+              <span>— Coupled Holder / Nail / Hammer interaction</span>
+            </div>
+            <div class="quote-card">
+              <blockquote>“It’s standing. Do not ask how. Throw it on the pad.”</blockquote>
+              <span>— ≥70% Build Value quota dilemma</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mobi Wardrobe & Tool-Form Studio -->
+    <section id="studio" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Character Pipeline &amp; Tool Forms</span>
+            <h2 class="section-title">8 Coats. 3 Playable Forms. One Fluffy Physics Rig.</h2>
+          </div>
+          <p class="section-sub">
+            Preview all 8 multiplayer coats from <code>MobiColorPalette</code> across Mobi, Hammer, and Nail forms—alongside live locomotion captured from Unity’s Character Bench.
+          </p>
+        </div>
+
+        <div class="studio-grid reveal">
+          <!-- Interactive Coat & Form Switcher -->
+          <div class="card wardrobe-card">
+            <div class="hazard-bar" aria-hidden="true"></div>
+            <div id="wardrobeStage" class="wardrobe-stage">
+              <span id="stagePill" class="stage-pill">Lavender · Mobi Form</span>
+              <img id="wardrobeSprite" class="wardrobe-sprite" src="assets/forms/Mobi_Coat0.png" alt="Lavender Mobi Form" />
+            </div>
+
+            <div>
+              <div class="form-tabs" role="tablist" aria-label="Select Tool Form">
+                <button class="form-tab active" type="button" data-form="Mobi" role="tab" aria-selected="true">Mobi</button>
+                <button class="form-tab" type="button" data-form="Hammer" role="tab" aria-selected="false">Hammer</button>
+                <button class="form-tab" type="button" data-form="Nail" role="tab" aria-selected="false">Nail</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+                <span style="font-family:var(--font-display);font-size:0.92rem;color:var(--gold);">Player Coat Palette</span>
+                <span id="coatNameLabel" style="font-size:0.88rem;color:var(--muted);">Lavender (Host Default)</span>
+              </div>
+              <div id="coatSwatches" class="coat-swatches" role="group" aria-label="Mobi Coat Colors"></div>
+            </div>
+
+            <p id="formRoleDesc" style="margin:0;color:#DCE8EA;font-size:0.94rem;">
+              <strong style="color:var(--cta);">Carrier &amp; Holder:</strong> Run, dash, dive, carry furniture parts, read the single shared manual, and hold joints steady while teammates strike.
+            </p>
+          </div>
+
+          <!-- Live Character Bench Loop -->
+          <div class="card bench-video-card">
+            <div class="video-wrap">
+              <video
+                autoplay
+                loop
+                muted
+                playsinline
+                poster="assets/media/shot-character-lineup.jpg"
+                data-gif-fallback="assets/media/mobi-locomotion.gif"
+              >
+                <source src="assets/media/mobi-locomotion.webm" type="video/webm" />
+              </video>
+            </div>
+            <div>
+              <span class="tag-live">Live Unity Capture · Test_Character</span>
+              <h3 style="margin-bottom:0.5rem;">Mobi V2 Fur, Volume &amp; Ear Simulation</h3>
+              <ul class="tech-bullets">
+                <li><strong>20-Shell Fur Shader:</strong> Subpixel strand filtering, wind-gust compression, and soft toon rim falloff (<code>Mobilis/Toon Fur</code>).</li>
+                <li><strong>Active Volume &amp; Tumble:</strong> Tetrahedral cage squash-and-stretch on impacts, ground dashes, and belly dives.</li>
+                <li><strong>60 Hz Substepped Ears:</strong> Frame-rate-independent <code>EZSoftBone</code> + <code>MobiEarRig</code> collision against world geometry.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hub HQ & Social Minigames -->
+    <section id="hub" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Between Chaotic Shifts</span>
+            <h2 class="section-title">Mobilis HQ: Hangout, Vote, &amp; Settle Scores</h2>
+          </div>
+          <p class="section-sub">
+            Between high-pressure rounds, crews unwind in a physicalized two-story Hub HQ—voting on Factory Orders, sketching on the shared whiteboard, and dueling in physics minigames.
+          </p>
+        </div>
+
+        <div class="hub-grid reveal">
+          <article class="card hub-card">
+            <div class="media-box">
+              <img src="assets/media/shot-hub-main.jpg" alt="Mobilis Hub HQ Main Room showing Whiteboard, Factory Orders, Lounge, and Shop Bays" loading="lazy" />
+            </div>
+            <div class="hub-card-body">
+              <h3>Factory Orders &amp; Shared Whiteboard</h3>
+              <p>Two players draw simultaneously on the whiteboard (or run a 80-second Sketch &amp; Guess round) while the crew stamps votes onto L-Desk contracts.</p>
+            </div>
+          </article>
+
+          <article class="card hub-card">
+            <div class="media-box">
+              <img src="assets/media/shot-hub-games.jpg" alt="Mobilis Hub Minigames Hall with Balance Towers and Bandana Tug Mat" loading="lazy" />
+            </div>
+            <div class="hub-card-body">
+              <h3>Physics Lounge &amp; Shop Bays</h3>
+              <p>20 movable seats, squashy throw pillows, upstairs coat wardrobe jars, and an instant-camera photo nook—all synced over PurrNet.</p>
+            </div>
+          </article>
+
+          <article class="card hub-card">
+            <div class="media-box">
+              <video
+                autoplay
+                loop
+                muted
+                playsinline
+                data-gif-fallback="assets/media/hub-tower-race.gif"
+              >
+                <source src="assets/media/hub-tower-race.webm" type="video/webm" />
+              </video>
+            </div>
+            <div class="hub-card-body">
+              <span class="tag-live">Playable Loop · Bots Showcase</span>
+              <h3>Balance Tower Race</h3>
+              <p>Grab six posts and three planks from your bin and stack three stable floors first—while an energy shield keeps rival throws out of your lane.</p>
+            </div>
+          </article>
+
+          <article class="card hub-card">
+            <div class="media-box">
+              <video
+                autoplay
+                loop
+                muted
+                playsinline
+                data-gif-fallback="assets/media/hub-bandana-tug.gif"
+              >
+                <source src="assets/media/hub-bandana-tug.webm" type="video/webm" />
+              </video>
+            </div>
+            <div class="hub-card-body">
+              <span class="tag-live">Playable Loop · Bots Showcase</span>
+              <h3>Bandana Tug-of-War</h3>
+              <p>Tie headbands together across the center mat and mash to yank your rival across the line in 12-second sudden-death duels.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Biome Progression -->
+    <section id="biomes" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Campaign Structure</span>
+            <h2 class="section-title">Five Game-World Biomes &amp; Star Progression</h2>
+          </div>
+          <p class="section-sub">
+            Each biome represents a distinct video game universe behind the curtain—adding environmental mechanics that reshape carrying, communication, and assembly.
+          </p>
+        </div>
+
+        <div class="biome-grid reveal">
+          <article class="biome-card is-demo">
+            <span class="biome-status">Playable in Demo</span>
+            <h3>1. Factory</h3>
+            <p>Concrete test rooms, conveyor onboarding, L-Desk carpentry, Hammer/Nail/Screwdriver/Glue core loop.</p>
+          </article>
+          <article class="biome-card">
+            <span class="biome-status">Beta · Planned</span>
+            <h3>2. Space</h3>
+            <p>Timed &amp; switchable gravity zones, metallic builds, Magnet helper form, and 2-player Power Link wiring.</p>
+          </article>
+          <article class="biome-card">
+            <span class="biome-status">Early Access</span>
+            <h3>3. Medieval</h3>
+            <p>Timber siege &amp; tavern furniture requiring live Saw Cut precision before fastening joints.</p>
+          </article>
+          <article class="biome-card">
+            <span class="biome-status">1.0 Gold Master</span>
+            <h3>4. Underwater</h3>
+            <p>Buoyancy &amp; sinking parts, shared Oxygen Tank sprays, and 3-player Suction Seal vacuum pumps.</p>
+          </article>
+          <article class="biome-card">
+            <span class="biome-status">1.0 Finale</span>
+            <h3>5. Final Biome</h3>
+            <p>The organization’s ultimate transition contract—bringing every tool and crew mechanic together.</p>
+          </article>
+        </div>
+
+        <div class="star-banner reveal">
+          <div>
+            <strong style="color:var(--gold);">0–5 Star Risk Loop (No Save Wipes):</strong>
+            Contracts shift your crew’s rating by <strong>±0.5 to 1.5 stars</strong> (plus +0.5 for risky Extra Events). Hit 5 stars to unlock the Biome Transition Round—or drop to 0 stars and slip back one biome with 4 stars instead of losing your save.
+          </div>
+          <span style="color:var(--muted);font-size:0.88rem;">Coins = Personal Upgrades · Performance = Biome Tech</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Unity Editor Media Gallery -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Captured Straight From Unity 6</span>
+            <h2 class="section-title">Development Media Gallery</h2>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter media">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="clips">Animated Clips</button>
+            <button class="filter-btn" type="button" data-filter="environments">Environments</button>
+            <button class="filter-btn" type="button" data-filter="characters">Characters &amp; Gear</button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid reveal">
+          <div class="gallery-item" data-category="clips" data-type="video" data-src="assets/media/hero-aftershift.webm" data-title="After Shift | Tower (MainMenu 3D Backdrop)" tabindex="0">
+            <video autoplay loop muted playsinline poster="assets/media/hero-aftershift-poster.jpg">
+              <source src="assets/media/hero-aftershift.webm" type="video/webm" />
+            </video>
+            <div class="gallery-overlay"><span>Main Menu: After Shift</span><em class="gallery-badge">WebM Loop</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="clips characters" data-type="video" data-src="assets/media/mobi-locomotion.webm" data-title="Mobi V2 Ground Dash & Ear Physics (Test_Character)" tabindex="0">
+            <video autoplay loop muted playsinline poster="assets/media/shot-character-lineup.jpg">
+              <source src="assets/media/mobi-locomotion.webm" type="video/webm" />
+            </video>
+            <div class="gallery-overlay"><span>Mobi V2 Ground Dash</span><em class="gallery-badge">WebM + GIF</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="clips environments" data-type="video" data-src="assets/media/hub-tower-race.webm" data-title="Hub Minigame: Balance Tower Race (Bots Showcase)" tabindex="0">
+            <video autoplay loop muted playsinline>
+              <source src="assets/media/hub-tower-race.webm" type="video/webm" />
+            </video>
+            <div class="gallery-overlay"><span>Balance Tower Race</span><em class="gallery-badge">WebM + GIF</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="clips environments" data-type="video" data-src="assets/media/hub-bandana-tug.webm" data-title="Hub Minigame: Bandana Tug-of-War (Bots Showcase)" tabindex="0">
+            <video autoplay loop muted playsinline>
+              <source src="assets/media/hub-bandana-tug.webm" type="video/webm" />
+            </video>
+            <div class="gallery-overlay"><span>Bandana Tug-of-War</span><em class="gallery-badge">WebM + GIF</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="characters" data-type="image" data-src="assets/media/shot-qte-assembly.jpg" data-title="Hammer & Nail Coupled Joint Assembly (Test_Minigames)" tabindex="0">
+            <img src="assets/media/shot-qte-assembly.jpg" alt="Hammer and Nail Mobis assembling table joint" loading="lazy" />
+            <div class="gallery-overlay"><span>Hammer &amp; Nail Joint</span><em class="gallery-badge">1080p Still</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-tutorial-factory.jpg" data-title="Tutorial Factory: Production Conveyor & Scanner Hall" tabindex="0">
+            <img src="assets/media/shot-tutorial-factory.jpg" alt="Tutorial Factory conveyor belt and scanner hall" loading="lazy" />
+            <div class="gallery-overlay"><span>Tutorial Conveyor Hall</span><em class="gallery-badge">1080p Still</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="environments characters" data-type="image" data-src="assets/media/shot-tutorial-joinery.jpg" data-title="Tutorial Room 03: Suction Arm Joinery Station" tabindex="0">
+            <img src="assets/media/shot-tutorial-joinery.jpg" alt="Tutorial joinery station holding wooden tabletop" loading="lazy" />
+            <div class="gallery-overlay"><span>Joinery Training Station</span><em class="gallery-badge">1080p Still</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-round-workshop.jpg" data-title="Demo Round: L-Desk Kit Parts & Submission Point" tabindex="0">
+            <img src="assets/media/shot-round-workshop.jpg" alt="Round scene showing L-Desk parts and submission point" loading="lazy" />
+            <div class="gallery-overlay"><span>Round: L-Desk Kit</span><em class="gallery-badge">1080p Still</em></div>
+          </div>
+
+          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-round1-slipway.jpg" data-title="Round 1: Slipway Receiving Architecture" tabindex="0">
+            <img src="assets/media/shot-round1-slipway.jpg" alt="Round 1 slipway and transfer window architecture" loading="lazy" />
+            <div class="gallery-overlay"><span>Round 1: Slipway Hall</span><em class="gallery-badge">1080p Still</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unity Fellowship Reviewer Dossier -->
+    <section id="fellowship" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">Unity Fellowship Submission Dossier</span>
+            <h2 class="section-title">Everything Reviewers Need in One Place</h2>
+          </div>
+          <p class="section-sub">
+            Structured around the Unity Fellowship evaluation criteria: creative vision, playable build instructions, 12-month launch roadmap, $50,000 grant plan, and technical architecture.
+          </p>
+        </div>
+
+        <div class="card dossier-shell reveal">
+          <div class="dossier-tabs" role="tablist" aria-label="Fellowship Dossier Sections">
+            <button class="dossier-tab active" type="button" data-dossier="vision" role="tab" aria-selected="true">1. Vision &amp; Pillars</button>
+            <button class="dossier-tab" type="button" data-dossier="build" role="tab" aria-selected="false">2. Playable Review Build</button>
+            <button class="dossier-tab" type="button" data-dossier="roadmap" role="tab" aria-selected="false">3. Roadmap to Launch</button>
+            <button class="dossier-tab" type="button" data-dossier="grant" role="tab" aria-selected="false">4. $50k Grant &amp; Unity Plan</button>
+            <button class="dossier-tab" type="button" data-dossier="tech" role="tab" aria-selected="false">5. Technical Architecture</button>
+          </div>
+
+          <!-- Tab 1: Vision -->
+          <div id="panel-vision" class="dossier-panel active">
+            <div class="dossier-cols">
+              <div class="dossier-box">
+                <h3>Why MOBILIS Stands Out</h3>
+                <ul>
+                  <li><strong>You ARE the Tools:</strong> Instead of picking up static hammers, players physically transform into the Nail, Hammer, Screw, Screwdriver, Magnet, or Suction Pump—creating hilarious interdependence.</li>
+                  <li><strong>Mechanical Errors Become Social Stories:</strong> Any physically compatible joint can be nailed together. A confident friend reading the manual upside-down creates memorable slapstick instead of silent failure.</li>
+                  <li><strong>No-Strings Partial Success:</strong> Finishing at ≥70% Build Value lets crews submit hilariously crooked or damaged furniture rather than restarting in frustration.</li>
+                </ul>
+              </div>
+              <div class="dossier-box">
+                <h3>Current State &amp; Target Audience</h3>
+                <ul>
+                  <li><strong>Genre &amp; Players:</strong> 3–8 player online co-op physics comedy for friend groups on PC / Steam (scales from 3–5 normal crews to 6–8 big crews).</li>
+                  <li><strong>Playable Prototype Today:</strong> Single-player Tutorial Factory, full Steam lobby Hub HQ (Whiteboard, Sketch &amp; Guess, Tower Race, Bandana Tug, 8 coats), and networked L-Desk assembly rounds.</li>
+                  <li><strong>Commercial Milestone:</strong> Targeting <strong>Steam Next Fest — February 2027</strong> (registration Jan 10, press preview Feb 11, fest Feb 22–Mar 1, 2027).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Playable Review Build -->
+          <div id="panel-build" class="dossier-panel">
+            <div id="fellowship-build" class="dossier-cols">
+              <div class="dossier-box">
+                <h3>Running the Review Build (`Builds/Review`)</h3>
+                <ul>
+                  <li><strong>1. Start Steam First:</strong> Launch the Steam desktop client and sign into your account (uses Spacewar AppID <code>480</code> via bundled <code>steam_appid.txt</code> for pre-store multiplayer).</li>
+                  <li><strong>2. Unzip &amp; Launch:</strong> Extract the review archive anywhere and run <code>Mobilis.exe</code> (Windows 64-bit).</li>
+                  <li><strong>3. Host or Join Friends:</strong> Use <em>Create Lobby</em> in MainMenu to open the Hub HQ, share the lobby code or Steam invite, or test solo through the Tutorial Factory.</li>
+                  <li><strong>4. Controls Card Anytime:</strong> Press <code>F1</code> for the live input reference, <code>Tab</code> for the radial Tool Form selector, and <code>E</code> to interact / charge throws.</li>
+                </ul>
+                <div style="display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.1rem;">
+                  <a class="btn btn-primary" data-config-link="reviewBuildUrl" href="#fellowship-build">Download Review Build</a>
+                  <a class="btn btn-secondary" data-config-link="trailerUrl" href="#fellowship-build">Watch Gameplay Video</a>
+                </div>
+              </div>
+              <div class="dossier-box">
+                <h3>What Reviewers Can Play Right Now</h3>
+                <ul>
+                  <li><strong>Tutorial Factory:</strong> Conveyor-belt onboarding with robotic assembly arms, wind fans, carrying, throwing, and 3-role fastening practice.</li>
+                  <li><strong>Hub HQ &amp; Minigames:</strong> Vote on Factory Orders, paint &amp; guess on the shared whiteboard, race in Balance Towers, tug in Bandana Duels, and swap 8 coats upstairs.</li>
+                  <li><strong>Round — L-Desk Contract:</strong> 10 physical furniture parts, 13 intended joints (130 max Build Value, 91 quota), Pull Nail removal, and automatic Submission Point evaluation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Roadmap -->
+          <div id="panel-roadmap" class="dossier-panel">
+            <div class="roadmap-grid">
+              <div class="dossier-box">
+                <h3>Dec 2026 · Now</h3>
+                <ul>
+                  <li>Fellowship Review Build packaged</li>
+                  <li>250-cue audio library wired</li>
+                  <li>Mobi V2 fur &amp; active volume rig</li>
+                  <li>Hub minigames &amp; L-Desk loop live</li>
+                </ul>
+              </div>
+              <div class="dossier-box">
+                <h3>Jan–Feb 2027 · Demo</h3>
+                <ul>
+                  <li>Public Steam store page &amp; AppID</li>
+                  <li>10-round Factory biome polish</li>
+                  <li>4–8 player Steam stress testing</li>
+                  <li><strong>Steam Next Fest (Feb 22)</strong></li>
+                </ul>
+              </div>
+              <div class="dossier-box">
+                <h3>Mid 2027 · Beta &amp; EA</h3>
+                <ul>
+                  <li>Space biome (Magnet + Power Link)</li>
+                  <li>Medieval biome (Saw Cut carpentry)</li>
+                  <li>Star progression &amp; Hub shop economy</li>
+                  <li>Steam Early Access launch</li>
+                </ul>
+              </div>
+              <div class="dossier-box">
+                <h3>Late 2027 · 1.0 Gold</h3>
+                <ul>
+                  <li>5 biomes × 15 rounds/biome</li>
+                  <li>Underwater (Buoyancy &amp; Suction Seal)</li>
+                  <li>Secret 5th Finale Biome</li>
+                  <li>Mistake Montage replay gallery</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Grant & Unity Plan -->
+          <div id="panel-grant" class="dossier-panel">
+            <div id="grantGrid" class="grant-grid"></div>
+            <div class="dossier-box" style="margin-top:1.1rem;">
+              <h3>How a Unity Fellowship Partner Helps MOBILIS</h3>
+              <ul>
+                <li><strong>8-Player Physics &amp; Fur Budget Profiling:</strong> Guidance on URP 17 shell-fur batching and Burst/Job optimizations when 8 fuzzy Mobis collide in complex furniture assemblies.</li>
+                <li><strong>Steamworks + PurrNet Release Hardening:</strong> Best-practice review for late-join snapshots, host migration edge cases, and Steam Deck / mid-spec PC performance targets ahead of Next Fest.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 5: Tech -->
+          <div id="panel-tech" class="dossier-panel">
+            <div class="dossier-cols">
+              <div class="dossier-box">
+                <h3>Engine, Rendering &amp; Audio</h3>
+                <ul>
+                  <li><strong>Unity 6000.7.0f1 (URP 17.7.0):</strong> Custom <code>Mobilis/Toon Fur</code> shell shader, <code>Mobi Soft</code> lighting, and global URP brightness calibration.</li>
+                  <li><strong>Procedural Character Rig:</strong> Script-driven Blender → FBX pipeline (<code>build_bunny.py</code>), <code>MobiVolumeJob</code> tetrahedral physics, and 60 Hz substepped <code>EZSoftBone</code> ears.</li>
+                  <li><strong>AudioSystem:</strong> 250 mapped cues across 346 clips (pooled voices, music crossfader, material-aware footstep &amp; impact tiers).</li>
+                </ul>
+              </div>
+              <div class="dossier-box">
+                <h3>Multiplayer &amp; Assembly Architecture</h3>
+                <ul>
+                  <li><strong>PurrNet + Steamworks.NET:</strong> Host-authoritative furniture construction graph, multi-holder carry springs, and seamless Steam lobby invites &amp; codes.</li>
+                  <li><strong>Isomorphic Furniture Evaluator:</strong> Pure C# assembly verified by 16 automated NUnit tests—supporting interchangeable part groups, shared sockets, and arbitrary build order.</li>
+                  <li><strong>Discord Social SDK (1.9.17380):</strong> Spatial proximity voice chat integrated directly into Hub and Round sessions.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">The Builders</span>
+            <h2 class="section-title">Two-Person Core Team</h2>
+          </div>
+          <p class="section-sub">
+            Built from the ground up with full IP ownership, custom character &amp; shader pipelines, and automated multiplayer verification tools.
+          </p>
+        </div>
+
+        <div class="team-grid reveal">
+          <article class="card team-card">
+            <img class="team-avatar" src="assets/forms/Hammer_Coat0.png" alt="Alperen — Hammer Form Avatar" />
+            <div>
+              <h3>Alperen</h3>
+              <p style="margin:0.2rem 0 0.45rem;color:var(--cta);font-family:var(--font-display);font-size:0.92rem;">Math · Systems · Assets · Marketing</p>
+              <p style="margin:0;color:var(--muted);font-size:0.92rem;">Core networking math, construction graph systems, audio &amp; level assets, Steam release &amp; community pipeline.</p>
+            </div>
+          </article>
+
+          <article class="card team-card">
+            <img class="team-avatar" src="assets/forms/Mobi_Coat4.png" alt="Abdullah — Sky Mobi Avatar" />
+            <div>
+              <h3>Abdullah</h3>
+              <p style="margin:0.2rem 0 0.45rem;color:var(--gold);font-family:var(--font-display);font-size:0.92rem;">Game Design · Systems · Assets</p>
+              <p style="margin:0;color:var(--muted);font-size:0.92rem;">Game direction, furniture assembly mechanics, custom Mobi V2 character sculpt/fur pipeline, UI &amp; level design.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--cream);font-family:var(--font-display);">MOBILIS</strong> · Built in Unity 6 · Unity Fellowship Submission Showcase
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+        <a data-config-link="steamUrl" href="#fellowship">Steam Page</a>
+        <a data-config-link="discordUrl" href="#fellowship">Discord</a>
+        <a id="contactMailLink" href="mailto:team@mobilisgame.com">team@mobilisgame.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-inner">
+      <div id="lightboxStage" class="lightbox-stage"></div>
+      <div class="lightbox-bar">
+        <strong id="lightboxTitle" style="font-family:var(--font-display);color:var(--cream);">Preview</strong>
+        <div class="lightbox-controls">
+          <button id="lbPrev" class="icon-btn" type="button" aria-label="Previous item">← Prev</button>
+          <button id="lbNext" class="icon-btn" type="button" aria-label="Next item">Next →</button>
+          <button id="lbClose" class="icon-btn" type="button" aria-label="Close lightbox">Close ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="site-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
