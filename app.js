@@ -83,11 +83,14 @@
   const swatchesWrap = document.getElementById("coatSwatches");
 
   const spriteCache = new Map();
+  let spritesPreloaded = false;
   function preloadWardrobeSprites() {
+    if (spritesPreloaded) return;
+    spritesPreloaded = true;
     // Coat-outer order ensures Coat 0's Mobi, Hammer, and Nail load first
     coats.forEach((coat) => {
       forms.forEach((form) => {
-        const url = `assets/forms/${form.id}_Coat${coat.id}.png`;
+        const url = `assets/forms/${form.id}_Coat${coat.id}.webp`;
         if (spriteCache.has(url)) return;
         const img = new Image();
         img.src = url;
@@ -98,12 +101,33 @@
       });
     });
   }
-  preloadWardrobeSprites();
+
+  // Defer sprite preloading until studio nears viewport or page finishes initial load
+  const studioSection = document.getElementById("studio");
+  if (studioSection && "IntersectionObserver" in window) {
+    const studioObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          preloadWardrobeSprites();
+          studioObs.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" }
+    );
+    studioObs.observe(studioSection);
+  }
+  window.addEventListener("load", () => {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(preloadWardrobeSprites, { timeout: 1200 });
+    } else {
+      setTimeout(preloadWardrobeSprites, 600);
+    }
+  }, { once: true });
 
   function updateWardrobe(animate) {
     const coat = coats[activeCoat] || { id: 0, name: "Lavender", headband: "#9363CD", glow: "rgba(147,99,205,0.38)" };
     const form = forms.find((f) => f.id === activeForm) || { id: "Mobi", label: "Mobi Form", role: "Carrier", desc: "" };
-    const nextSrc = `assets/forms/${form.id}_Coat${coat.id}.png`;
+    const nextSrc = `assets/forms/${form.id}_Coat${coat.id}.webp`;
     const seq = ++swapSeq;
 
     if (stage) {
@@ -312,20 +336,46 @@
   });
 
   // ------------------------------------------------------------------------
-  // 6. Video Error Fallback to Animated GIF & Scroll Reveals
+  // 6. Lazy-Loaded Section Videos, Poster Fallbacks & Scroll Reveals
   // ------------------------------------------------------------------------
-  document.querySelectorAll("video[data-gif-fallback]").forEach((video) => {
-    const swapToGif = () => {
-      const gif = video.getAttribute("data-gif-fallback");
-      if (!gif || !video.parentElement) return;
+  const lazyVideos = document.querySelectorAll("video.lazy-video[data-src]");
+  if (lazyVideos.length && "IntersectionObserver" in window) {
+    const videoObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            if (!video.getAttribute("src")) {
+              video.src = video.dataset.src;
+              video.load();
+            }
+            video.play().catch(() => {});
+          } else if (video.getAttribute("src")) {
+            video.pause();
+          }
+        });
+      },
+      { rootMargin: "350px 0px" }
+    );
+    lazyVideos.forEach((v) => videoObs.observe(v));
+  } else {
+    lazyVideos.forEach((v) => {
+      v.src = v.dataset.src;
+    });
+  }
+
+  document.querySelectorAll("video[data-poster-fallback]").forEach((video) => {
+    const swapToPoster = () => {
+      const poster = video.getAttribute("data-poster-fallback");
+      if (!poster || !video.parentElement) return;
       const img = document.createElement("img");
-      img.src = gif;
+      img.src = poster;
       img.alt = "MOBILIS Gameplay Loop";
       video.replaceWith(img);
     };
-    video.addEventListener("error", swapToGif);
+    video.addEventListener("error", swapToPoster);
     const source = video.querySelector("source");
-    if (source) source.addEventListener("error", swapToGif);
+    if (source) source.addEventListener("error", swapToPoster);
   });
 
   const reveals = document.querySelectorAll(".reveal");

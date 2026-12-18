@@ -26,4 +26,4 @@ Static, zero-build-step website for **MOBILIS** (Unity 6 URP, 3–8 player co-op
 - `site-config.js` — Single config file for links & Fellowship grant breakdown
 - `publish.ps1` — One-command commit & push script for GitHub Pages
 - `.nojekyll` — Disables Jekyll processing for faster static deploys
-- `assets/` — Fonts, 24 coat/form sprites, and Unity Editor captures (`.webm`, `.gif`, `.jpg`)
+- `assets/` — Fonts, 24 coat/form `.webp` sprites, and Unity Editor captures (`.webm`, `.webp`)

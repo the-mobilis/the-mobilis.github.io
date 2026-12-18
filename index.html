@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MOBILIS — Unity Fellowship Submission &amp; Co-Op Physics Comedy Showcase</title>
   <meta name="description" content="MOBILIS is a 3–8 player online co-op physics comedy built in Unity 6 URP. Become the tools, carry furniture parts, and assemble chaotic scenes before the timer runs out." />
-  <link rel="icon" type="image/png" href="assets/forms/Mobi_Coat0.png" />
+  <link rel="icon" type="image/png" href="assets/forms/favicon.png" />
+  <link rel="preload" as="font" href="assets/fonts/Fredoka-Bold.ttf" type="font/ttf" crossorigin />
+  <link rel="preload" as="image" href="assets/media/hero-aftershift-poster.webp" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,7 +15,7 @@
   <!-- Sticky Glass Nav -->
   <header class="navbar" role="banner">
     <a class="brand" href="#top" aria-label="MOBILIS Home">
-      <img class="brand-badge" src="assets/forms/Mobi_Coat0.png" alt="MOBILIS Mascot" />
+      <img class="brand-badge" src="assets/forms/Mobi_Coat0.webp" alt="MOBILIS Mascot" width="34" height="34" />
       <span>MOBILIS</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
@@ -36,8 +38,9 @@
           loop
           muted
           playsinline
-          poster="assets/media/hero-aftershift-poster.jpg"
-          data-gif-fallback="assets/media/hero-aftershift-poster.jpg"
+          preload="metadata"
+          poster="assets/media/hero-aftershift-poster.webp"
+          data-poster-fallback="assets/media/hero-aftershift-poster.webp"
         >
           <source src="assets/media/hero-aftershift.webm" type="video/webm" />
         </video>
@@ -108,7 +111,7 @@
 
         <div class="showcase-pair reveal">
           <figure class="media-frame" style="margin:0;">
-            <img src="assets/media/shot-qte-assembly.jpg" alt="Hammer and Nail Mobis locked onto a wooden table joint in Unity Editor" loading="lazy" />
+            <img src="assets/media/shot-qte-assembly.webp" alt="Hammer and Nail Mobis locked onto a wooden table joint in Unity Editor" loading="lazy" decoding="async" />
             <figcaption class="media-caption">
               <strong>Live Joint Close-Up:</strong> Hammer and Nail forms coupled on a corner socket — rendered directly in Unity 6 (`Test_Minigames`).
             </figcaption>
@@ -150,7 +153,7 @@
             <div class="hazard-bar" aria-hidden="true"></div>
             <div id="wardrobeStage" class="wardrobe-stage">
               <span id="stagePill" class="stage-pill">Lavender · Mobi Form</span>
-              <img id="wardrobeSprite" class="wardrobe-sprite" src="assets/forms/Mobi_Coat0.png" alt="Lavender Mobi Form" />
+              <img id="wardrobeSprite" class="wardrobe-sprite" src="assets/forms/Mobi_Coat0.webp" alt="Lavender Mobi Form" decoding="async" />
               <div class="stage-loader" aria-hidden="true"><span class="stage-spinner"></span></div>
             </div>
 
@@ -179,15 +182,16 @@
           <div class="card bench-video-card">
             <div class="video-wrap">
               <video
+                class="lazy-video"
                 autoplay
                 loop
                 muted
                 playsinline
-                poster="assets/media/shot-character-lineup.jpg"
-                data-gif-fallback="assets/media/mobi-locomotion.gif"
-              >
-                <source src="assets/media/mobi-locomotion.webm" type="video/webm" />
-              </video>
+                preload="none"
+                poster="assets/media/shot-character-lineup.webp"
+                data-src="assets/media/mobi-locomotion.webm"
+                data-poster-fallback="assets/media/shot-character-lineup.webp"
+              ></video>
             </div>
             <div>
               <span class="tag-live">Live Unity Capture · Test_Character</span>
@@ -219,7 +223,7 @@
         <div class="hub-grid reveal">
           <article class="card hub-card">
             <div class="media-box">
-              <img src="assets/media/shot-hub-main.jpg" alt="Mobilis Hub HQ Main Room showing Whiteboard, Factory Orders, Lounge, and Shop Bays" loading="lazy" />
+              <img src="assets/media/shot-hub-main.webp" alt="Mobilis Hub HQ Main Room showing Whiteboard, Factory Orders, Lounge, and Shop Bays" loading="lazy" decoding="async" />
             </div>
             <div class="hub-card-body">
               <h3>Factory Orders &amp; Shared Whiteboard</h3>
@@ -229,7 +233,7 @@
 
           <article class="card hub-card">
             <div class="media-box">
-              <img src="assets/media/shot-hub-games.jpg" alt="Mobilis Hub Minigames Hall with Balance Towers and Bandana Tug Mat" loading="lazy" />
+              <img src="assets/media/shot-hub-games.webp" alt="Mobilis Hub Minigames Hall with Balance Towers and Bandana Tug Mat" loading="lazy" decoding="async" />
             </div>
             <div class="hub-card-body">
               <h3>Physics Lounge &amp; Shop Bays</h3>
@@ -240,14 +244,16 @@
           <article class="card hub-card">
             <div class="media-box">
               <video
+                class="lazy-video"
                 autoplay
                 loop
                 muted
                 playsinline
-                data-gif-fallback="assets/media/hub-tower-race.gif"
-              >
-                <source src="assets/media/hub-tower-race.webm" type="video/webm" />
-              </video>
+                preload="none"
+                poster="assets/media/hub-tower-race-poster.webp"
+                data-src="assets/media/hub-tower-race.webm"
+                data-poster-fallback="assets/media/hub-tower-race-poster.webp"
+              ></video>
             </div>
             <div class="hub-card-body">
               <span class="tag-live">Playable Loop · Bots Showcase</span>
@@ -259,14 +265,16 @@
           <article class="card hub-card">
             <div class="media-box">
               <video
+                class="lazy-video"
                 autoplay
                 loop
                 muted
                 playsinline
-                data-gif-fallback="assets/media/hub-bandana-tug.gif"
-              >
-                <source src="assets/media/hub-bandana-tug.webm" type="video/webm" />
-              </video>
+                preload="none"
+                poster="assets/media/hub-bandana-tug-poster.webp"
+                data-src="assets/media/hub-bandana-tug.webm"
+                data-poster-fallback="assets/media/hub-bandana-tug-poster.webp"
+              ></video>
             </div>
             <div class="hub-card-body">
               <span class="tag-live">Playable Loop · Bots Showcase</span>
@@ -347,56 +355,48 @@
 
         <div id="galleryGrid" class="gallery-grid reveal">
           <div class="gallery-item" data-category="clips" data-type="video" data-src="assets/media/hero-aftershift.webm" data-title="After Shift | Tower (MainMenu 3D Backdrop)" tabindex="0">
-            <video autoplay loop muted playsinline poster="assets/media/hero-aftershift-poster.jpg">
-              <source src="assets/media/hero-aftershift.webm" type="video/webm" />
-            </video>
-            <div class="gallery-overlay"><span>Main Menu: After Shift</span><em class="gallery-badge">WebM Loop</em></div>
+            <img src="assets/media/hero-aftershift-poster.webp" alt="Main Menu After Shift workshop preview" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Main Menu: After Shift</span><em class="gallery-badge">▶ Play Loop</em></div>
           </div>
 
           <div class="gallery-item" data-category="clips characters" data-type="video" data-src="assets/media/mobi-locomotion.webm" data-title="Mobi V2 Ground Dash & Ear Physics (Test_Character)" tabindex="0">
-            <video autoplay loop muted playsinline poster="assets/media/shot-character-lineup.jpg">
-              <source src="assets/media/mobi-locomotion.webm" type="video/webm" />
-            </video>
-            <div class="gallery-overlay"><span>Mobi V2 Ground Dash</span><em class="gallery-badge">WebM + GIF</em></div>
+            <img src="assets/media/shot-character-lineup.webp" alt="Mobi V2 character locomotion preview" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Mobi V2 Ground Dash</span><em class="gallery-badge">▶ Play Loop</em></div>
           </div>
 
           <div class="gallery-item" data-category="clips environments" data-type="video" data-src="assets/media/hub-tower-race.webm" data-title="Hub Minigame: Balance Tower Race (Bots Showcase)" tabindex="0">
-            <video autoplay loop muted playsinline>
-              <source src="assets/media/hub-tower-race.webm" type="video/webm" />
-            </video>
-            <div class="gallery-overlay"><span>Balance Tower Race</span><em class="gallery-badge">WebM + GIF</em></div>
+            <img src="assets/media/hub-tower-race-poster.webp" alt="Balance Tower Race minigame preview" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Balance Tower Race</span><em class="gallery-badge">▶ Play Loop</em></div>
           </div>
 
           <div class="gallery-item" data-category="clips environments" data-type="video" data-src="assets/media/hub-bandana-tug.webm" data-title="Hub Minigame: Bandana Tug-of-War (Bots Showcase)" tabindex="0">
-            <video autoplay loop muted playsinline>
-              <source src="assets/media/hub-bandana-tug.webm" type="video/webm" />
-            </video>
-            <div class="gallery-overlay"><span>Bandana Tug-of-War</span><em class="gallery-badge">WebM + GIF</em></div>
+            <img src="assets/media/hub-bandana-tug-poster.webp" alt="Bandana Tug-of-War minigame preview" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Bandana Tug-of-War</span><em class="gallery-badge">▶ Play Loop</em></div>
           </div>
 
-          <div class="gallery-item" data-category="characters" data-type="image" data-src="assets/media/shot-qte-assembly.jpg" data-title="Hammer & Nail Coupled Joint Assembly (Test_Minigames)" tabindex="0">
-            <img src="assets/media/shot-qte-assembly.jpg" alt="Hammer and Nail Mobis assembling table joint" loading="lazy" />
-            <div class="gallery-overlay"><span>Hammer &amp; Nail Joint</span><em class="gallery-badge">1080p Still</em></div>
+          <div class="gallery-item" data-category="characters" data-type="image" data-src="assets/media/shot-qte-assembly.webp" data-title="Hammer & Nail Coupled Joint Assembly (Test_Minigames)" tabindex="0">
+            <img src="assets/media/shot-qte-assembly.webp" alt="Hammer and Nail Mobis assembling table joint" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Hammer &amp; Nail Joint</span><em class="gallery-badge">1440p WebP</em></div>
           </div>
 
-          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-tutorial-factory.jpg" data-title="Tutorial Factory: Production Conveyor & Scanner Hall" tabindex="0">
-            <img src="assets/media/shot-tutorial-factory.jpg" alt="Tutorial Factory conveyor belt and scanner hall" loading="lazy" />
-            <div class="gallery-overlay"><span>Tutorial Conveyor Hall</span><em class="gallery-badge">1080p Still</em></div>
+          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-tutorial-factory.webp" data-title="Tutorial Factory: Production Conveyor & Scanner Hall" tabindex="0">
+            <img src="assets/media/shot-tutorial-factory.webp" alt="Tutorial Factory conveyor belt and scanner hall" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Tutorial Conveyor Hall</span><em class="gallery-badge">1440p WebP</em></div>
           </div>
 
-          <div class="gallery-item" data-category="environments characters" data-type="image" data-src="assets/media/shot-tutorial-joinery.jpg" data-title="Tutorial Room 03: Suction Arm Joinery Station" tabindex="0">
-            <img src="assets/media/shot-tutorial-joinery.jpg" alt="Tutorial joinery station holding wooden tabletop" loading="lazy" />
-            <div class="gallery-overlay"><span>Joinery Training Station</span><em class="gallery-badge">1080p Still</em></div>
+          <div class="gallery-item" data-category="environments characters" data-type="image" data-src="assets/media/shot-tutorial-joinery.webp" data-title="Tutorial Room 03: Suction Arm Joinery Station" tabindex="0">
+            <img src="assets/media/shot-tutorial-joinery.webp" alt="Tutorial joinery station holding wooden tabletop" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Joinery Training Station</span><em class="gallery-badge">1440p WebP</em></div>
           </div>
 
-          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-round-workshop.jpg" data-title="Demo Round: L-Desk Kit Parts & Submission Point" tabindex="0">
-            <img src="assets/media/shot-round-workshop.jpg" alt="Round scene showing L-Desk parts and submission point" loading="lazy" />
-            <div class="gallery-overlay"><span>Round: L-Desk Kit</span><em class="gallery-badge">1080p Still</em></div>
+          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-round-workshop.webp" data-title="Demo Round: L-Desk Kit Parts & Submission Point" tabindex="0">
+            <img src="assets/media/shot-round-workshop.webp" alt="Round scene showing L-Desk parts and submission point" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Round: L-Desk Kit</span><em class="gallery-badge">1440p WebP</em></div>
           </div>
 
-          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-round1-slipway.jpg" data-title="Round 1: Slipway Receiving Architecture" tabindex="0">
-            <img src="assets/media/shot-round1-slipway.jpg" alt="Round 1 slipway and transfer window architecture" loading="lazy" />
-            <div class="gallery-overlay"><span>Round 1: Slipway Hall</span><em class="gallery-badge">1080p Still</em></div>
+          <div class="gallery-item" data-category="environments" data-type="image" data-src="assets/media/shot-round1-slipway.webp" data-title="Round 1: Slipway Receiving Architecture" tabindex="0">
+            <img src="assets/media/shot-round1-slipway.webp" alt="Round 1 slipway and transfer window architecture" loading="lazy" decoding="async" />
+            <div class="gallery-overlay"><span>Round 1: Slipway Hall</span><em class="gallery-badge">1440p WebP</em></div>
           </div>
         </div>
       </div>
@@ -567,7 +567,7 @@
 
         <div class="team-grid reveal">
           <article class="card team-card">
-            <img class="team-avatar" src="assets/forms/Hammer_Coat0.png" alt="Alperen — Hammer Form Avatar" />
+            <img class="team-avatar" src="assets/forms/Hammer_Coat0.webp" alt="Alperen — Hammer Form Avatar" loading="lazy" decoding="async" />
             <div>
               <h3>Alperen</h3>
               <p style="margin:0.2rem 0 0.45rem;color:var(--cta);font-family:var(--font-display);font-size:0.92rem;">Math · Systems · Level Design · Marketing</p>
@@ -576,7 +576,7 @@
           </article>
 
           <article class="card team-card">
-            <img class="team-avatar" src="assets/forms/Mobi_Coat4.png" alt="Abdullah — Sky Mobi Avatar" />
+            <img class="team-avatar" src="assets/forms/Mobi_Coat4.webp" alt="Abdullah — Sky Mobi Avatar" loading="lazy" decoding="async" />
             <div>
               <h3>Abdullah</h3>
               <p style="margin:0.2rem 0 0.45rem;color:var(--gold);font-family:var(--font-display);font-size:0.92rem;">Game Design · Systems · UI Design · Assets</p>
